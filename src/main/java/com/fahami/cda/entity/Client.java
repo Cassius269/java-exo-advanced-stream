@@ -1,10 +1,14 @@
 package com.fahami.cda.entity;
 
+import java.util.Collections;
 import java.util.List;
 
-public class Client {
+import com.fahami.cda.entity.interfaces.iClient;
+import com.fahami.cda.exception.NullTypeException;
+
+public class Client implements iClient {
     // Les propriétés
-    private int id;
+    private Integer id;
     private String firstname;
     private String lastname;
     private String email;
@@ -25,11 +29,11 @@ public class Client {
 
     // Les getters et setters
 
-    public int getId() {
+    public Integer getId() {
         return this.id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -59,11 +63,27 @@ public class Client {
 
     
     public List<Transaction> getTransactions() {
-        return this.transactions;
+        return Collections.unmodifiableList(this.transactions);
     }
 
     public void setTransactions(List<Transaction> transactions) {
         this.transactions = transactions;
+    }
+
+    @Override
+    public void addTransaction(Transaction transaction){
+        if(!transactions.contains(transaction)){
+            transactions.add(transaction);
+        }
+    }
+
+    @Override
+    public void removeTransaction(Transaction transaction) throws NullTypeException {
+        if(transaction == null){
+            throw new NullTypeException("Ce n'est pas un objet de type Transaction");
+        }
+
+        transactions.remove(transaction);
     }
 
     // Surcharge des méthodes toString(), equals, hashCode()

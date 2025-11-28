@@ -1,12 +1,14 @@
 package com.fahami.cda.entity;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import com.fahami.cda.entity.enumeration.TransactionType;
 
 public class Transaction {
     // Les propriétés
-    private int id;
+    private Integer id;
+    private String reference;
     private Client client;
     private Double amount;
     private TransactionType transactionType;
@@ -15,22 +17,31 @@ public class Transaction {
 
     // Les constructeurs
     public Transaction(){
-
     }
 
     public Transaction(Client client, TransactionType transactionType, Double amount){
         this.client = client;
         this.transactionType = transactionType;
-        this.amount = amount;
+        this.amount = amount; 
+        this.createdAt = LocalDateTime.now();
+        this.reference = "TX" + "-" + DateTimeFormatter.ofPattern("YYYY-MM-dd-HH-mm-ss").format(this.createdAt); 
     }
 
     // Les getters et setters
-    public int getId() {
+    public Integer getId() {
         return this.id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
+    }
+
+    public String getReference() {
+        return this.reference;
+    }
+
+    public void setReference(String reference) {
+        this.reference = reference;
     }
 
     public Client getClient() {
@@ -79,6 +90,7 @@ public class Transaction {
     public String toString() {
         return "Transaction{" +
                 "id=" + id +
+                ", reference='" + reference + '\'' +
                 ", client=" + client +
                 ", amount=" + amount +
                 ", transactionType=" + transactionType +
@@ -91,12 +103,13 @@ public class Transaction {
     public final boolean equals(Object o) {
         if (!(o instanceof Transaction that)) return false;
 
-        return client.equals(that.client) && amount.equals(that.amount) && transactionType == that.transactionType && createdAt.equals(that.createdAt);
+        return reference.equals(that.reference) && client.equals(that.client) && amount.equals(that.amount) && transactionType == that.transactionType && createdAt.equals(that.createdAt);
     }
 
     @Override
     public int hashCode() {
-        int result = client.hashCode();
+        int result = reference.hashCode();
+        result = 31 * result + client.hashCode();
         result = 31 * result + amount.hashCode();
         result = 31 * result + transactionType.hashCode();
         result = 31 * result + createdAt.hashCode();
