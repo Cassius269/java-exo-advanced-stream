@@ -29,11 +29,12 @@ public class TransactionRepository implements iTransactionRepository, iRepositor
         Predicate<Transaction> isEqual = t -> t.getReference() == transaction.getReference(); // prédicat pour transactions similaires au nouveau
 
         // Ajouter le client s'il est nouveau
-        boolean result = getTransactionsInMemory().values().stream()
-        .anyMatch(isEqual);
+        if(!getTransactionsInMemory().values().stream()
+        .anyMatch(isEqual)){
+            Integer id = generateId();
+            transaction.setId(id);
 
-        if(!result){
-            transactionsInMemory.put(generateId(), transaction);
+            transactionsInMemory.put(id, transaction);
         }
     }
 
@@ -76,7 +77,7 @@ public class TransactionRepository implements iTransactionRepository, iRepositor
     }
 
     @Override
-    public int generateId() {
+    public Integer generateId() {
     // Vérifier si la map n'est pas vide
         if(getTransactionsInMemory().isEmpty()){
             return 1;

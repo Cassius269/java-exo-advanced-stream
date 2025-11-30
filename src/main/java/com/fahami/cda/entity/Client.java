@@ -91,7 +91,8 @@ public class Client implements iClient {
     @Override
     public String toString() {
         return "Client{" +
-                "firstname='" + firstname + '\'' +
+                "id='" + id + '\'' +
+                ", firstname='" + firstname + '\'' +
                 ", lastname='" + lastname + '\'' +
                 ", email='" + email + '\'' +
                 '}';

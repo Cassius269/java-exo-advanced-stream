@@ -29,11 +29,12 @@ public class ClientRepository implements iClientRepository, iRepository {
         Predicate<Client> isEqual = c -> c.getEmail().equals(client.getEmail()); // prédicat pour clients similaires au nouveau
 
         // Ajouter le client s'il est nouveau
-        boolean result = getClientsInMemory().values().stream()
-        .anyMatch(isEqual);
+        if(!getClientsInMemory().values().stream()
+        .anyMatch(isEqual)){
+            Integer id = generateId();
+            client.setId(id);
 
-        if(!result){
-            clientsInMemory.put(generateId(), client);
+            clientsInMemory.put(id, client);
         }
     }
 
@@ -76,7 +77,7 @@ public class ClientRepository implements iClientRepository, iRepository {
     }
 
     @Override
-    public int generateId() {
+    public Integer generateId() {
     // Vérifier si la map n'est pas vide
         if(getClientsInMemory().isEmpty()){
             return 1;
